@@ -19,7 +19,9 @@ jobs:
         run: pip install maturin pytest
       - name: Build Rust PyO3 extension & run full test suite
         run: |
-          maturin develop --release
+          maturin build --release --out dist
+          pip install dist/*.whl
+          python -c "import fastvc; assert fastvc.HAS_RUST_CORE, 'Rust core failed to load'; print('HAS_RUST_CORE:', fastvc.HAS_RUST_CORE)"
           pytest -v
 
   wheels:
