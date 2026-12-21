@@ -1,0 +1,22 @@
+[package]
+name = "fastvc"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Rust PyO3 accelerator for ultra-fast Telegram voice chat streaming (parallel Range pre-buffering + zero-ffmpeg WebM/Opus demuxing)."
+repository = "https://github.com/SUDEEPBOTS/fastvc"
+keywords = ["telegram", "webrtc", "voice-chat", "opus", "pyo3"]
+categories = ["multimedia::audio", "network-programming", "api-bindings"]
+
+[lib]
+name = "_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+bytes = "1"
+dashmap = "6"
+futures = "0.3"
+pyo3 = { version = "0.23", features = ["extension-module"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+tokio = { version = "1.43", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
+tracing = "0.1"
