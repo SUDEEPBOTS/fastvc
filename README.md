@@ -20,8 +20,14 @@ Ultra-fast Telegram voice & video chat streaming engine for Python — combining
 ## Install
 
 ```bash
+# Direct FastVC mode (Pyrogram + ntgcalls>=2.0):
 pip install "fastvc[tg,fast]"
+
+# With Kurigram / Hydrogram / Pyrofork / py-calls (do NOT add [tg] — it pulls pyrogram and overwrites kurigram!):
+pip install fastvc
 ```
+
+> **Kurigram / Hydrogram Warning:** Never install `fastvc[tg]` alongside `kurigram` or `hydrogram` — `[tg]` installs `pyrogram>=2.0`, which shares the `pyrogram/` namespace and overwrites Kurigram. Use plain `pip install fastvc` (plus `pip install "ntgcalls>=2.0"` only if using `FastVC` direct mode).
 
 Verify Rust acceleration is active:
 
@@ -35,9 +41,10 @@ python -c "import fastvc; print(fastvc.check_fastvc_status())"
 
 | Stack | Compatible | Notes |
 | :--- | :---: | :--- |
-| Pyrogram / Pyrofork / Kurigram + `ntgcalls>=2.0` | ✅ | Recommended direct mode |
+| Pyrogram + `ntgcalls>=2.0` (`fastvc[tg,fast]`) | ✅ | Recommended direct mode |
+| Kurigram / Hydrogram + `py-calls` (`pip install fastvc`) | ✅ | Rust Range pre-buffer auto-active; do **not** install `[tg]` |
 | Bots using `py-tgcalls 2.x` (`ntgcalls>=2.0`) | ✅ | Works cleanly alongside it |
-| Legacy `py-tgcalls 0.9.x` / `ntgcalls<2.0` | ⚠️ | Upgrade to `ntgcalls>=2.0` (startup check warns automatically) |
+| Legacy `py-tgcalls 0.9.x` / `ntgcalls<2.0` | ⚠️ | Use `py-calls` + `pip install fastvc`, or upgrade to `ntgcalls>=2.0` for direct `FastVC` |
 
 ## Quick Start
 
