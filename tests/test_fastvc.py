@@ -2,12 +2,17 @@ import asyncio
 import unittest
 
 from fastvc import (
+    COPYRIGHT_NOTICE,
     FastVC,
+    INSTALL_FASTVC_CMD,
     build_shell_command,
+    check_fastvc_status,
     is_stale_call_error,
+    log_startup_banner,
     ntg_chat_id,
     opus_packet_duration_us,
     raw_channel_id,
+    warn_if_fastvc_missing,
 )
 
 
@@ -225,6 +230,25 @@ class FastVCTests(unittest.IsolatedAsyncioTestCase):
         pj = await vc.prejoin(-100777, is_video=False)
         self.assertEqual(pj.total_ms, 0.0)
         self.assertEqual(vc.join_count, 0)
+
+    def test_compat_status_banner_and_velox_warning(self):
+        status = check_fastvc_status()
+        self.assertIn("rust_core", status)
+        self.assertEqual(status["install_cmd"], INSTALL_FASTVC_CMD)
+        self.assertEqual(status["copyright"], COPYRIGHT_NOTICE)
+
+        with self.assertLogs("fastvc", level="INFO") as cm:
+            log_startup_banner(force=True)
+        joined = "\n".join(cm.output)
+        self.assertIn("SUDEEPBOTS", joined)
+
+        with self.assertLogs("fastvc.velox", level="INFO") as cm2:
+            active = warn_if_fastvc_missing()
+        self.assertEqual(active, status["rust_core"])
+        joined2 = "\n".join(cm2.output)
+        self.assertIn("SUDEEPBOTS", joined2)
+        if not status["rust_core"]:
+            self.assertIn("pip install", joined2)
 
 
 if __name__ == "__main__":

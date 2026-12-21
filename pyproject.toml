@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "fastvc"
-version = "0.1.0"
+version = "0.1.1"
 description = "Ultra-fast Telegram voice & video chat streaming engine for Python (direct NTgCalls + RAM caching + Rust PyO3 prebuffer & WebM/Opus demuxer)."
 readme = "README.md"
 license = { text = "MIT" }

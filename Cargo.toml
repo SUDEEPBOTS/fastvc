@@ -1,6 +1,6 @@
 [package]
 name = "fastvc"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "MIT"
 description = "Rust PyO3 accelerator for ultra-fast Telegram voice chat streaming (parallel Range pre-buffering + zero-ffmpeg WebM/Opus demuxing)."

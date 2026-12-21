@@ -1,0 +1,16 @@
+name: Feature Request
+description: Suggest a performance improvement or new feature for fastvc
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Feature / Improvement
+      description: Describe the feature and how it helps Telegram voice streaming.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Optional notes or workarounds you have tried.

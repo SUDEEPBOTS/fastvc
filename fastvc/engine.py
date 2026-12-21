@@ -22,6 +22,7 @@ import time
 from dataclasses import dataclass
 from typing import Any, Awaitable, Callable, Dict, Optional, Tuple
 
+from .compat import log_startup_banner
 from .prebuf import OpusReaderHandle, PrebufBridge
 
 log = logging.getLogger("fastvc")
@@ -220,6 +221,7 @@ class FastVC:
         self._loop: Optional[asyncio.AbstractEventLoop] = None
 
         self._register_callbacks()
+        log_startup_banner(log)
 
     def _spawn_bg(self, coro: Awaitable[Any]) -> None:
         task = asyncio.create_task(coro)  # type: ignore[arg-type]
